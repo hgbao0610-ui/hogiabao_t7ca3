@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Balo - Chất Lượng Cao</title>
+    <link rel="stylesheet" href="css/font_sile.css">
+    <link rel="stylesheet" href="css/car.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-backpack"></i>
+                <h1>BaloShop</h1>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions">
+                <button id="loginBtn" class="btn-login"><i class="fas fa-user"></i> Đăng nhập</button>
+                <button id="cartBtn" class="btn-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+    <li><a href="#">Trang chủ</a></li>
+    <li class="dropdown">
+        <a href="products.html">Sản phẩm ▼</a>
+        <ul class="dropdown-menu">
+         <li><a href="products.html" data-category="all">Tất cả</a></li>
+            <li><a href="products.html?category=hocsinh" data-category="hocsinh">Balo học sinh</a></li>
+            <li><a href="products.html?category=laptop" data-category="laptop">Balo laptop</a></li>
+            <li><a href="products.html?category=thethao" data-category="thethao">Balo thể thao</a></li>
+            <li><a href="products.html?category=dulich" data-category="dulich">Balo du lịch</a></li>
+        </ul>
+    </li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Liên hệ hỗ trợ</a></li>
+    <li><a href="login.html">Đăng nhập</a></li>
+</ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+           
+ <section class="hero">
+    <div class="hero-left">
+        <span class="hero-badge">
+            ⭐ Chất lượng - Uy tín - Giá tốt
+        </span>
+        <h1>
+            HoGiaBao <br>
+            <span>Balo Store</span>
+        </h1>
+        <p>
+            Chuyên cung cấp balo học sinh, laptop, du lịch và thể thao
+            chất lượng cao, thiết kế hiện đại.
+        </p>
+        <div class="hero-features">
+            <div>
+                🚚<br>
+                Miễn phí giao hàng
+            </div>
+            <div>
+                🛡️<br>
+                Bảo hành chính hãng
+            </div>
+            <div>
+                🔄<br>
+                Đổi trả dễ dàng
+            </div>
+        </div>
+<button class="hero-btn" id="viewProductsBtn"> Xem sản phẩm </button>   
+    </div>
+
+    <div class="hero-right">
+        <img src="img/banner.jpg" alt="Balo">
+    </div>
+        </section>
+            <section class="products-section">
+                <h3 class="section-title">Sản phẩm nổi bật</h3>
+                <div id="productsGrid" class="products-grid">
+                </div>
+            </section>
+        </div>
+</main>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal" class="total-price">0đ</span>
+                </div>
+                <button class="btn-checkout">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close-modal">&times;</span>
+           
+           
+<div id="loginForm" class="auth-form">
+                <h2>Đăng nhập</h2>
+                <form>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Mật khẩu" required>
+                    <button type="submit" class="btn-submit">Đăng nhập</button>
+                </form>
+                <p class="toggle-auth">Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay</a></p>
+            </div>
+        
+            <div id="registerForm" class="auth-form" style="display:none;">
+                <h2>Đăng ký</h2>
+                <form>
+                    <input type="text" placeholder="Họ và tên" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Mật khẩu" required>
+                    <input type="password" placeholder="Xác nhận mật khẩu" required>
+                    <button type="submit" class="btn-submit">Đăng ký</button>
+                </form>
+                <p class="toggle-auth">Đã có tài khoản? <a href="#" id="showLogin">Đăng nhập</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal">
+            <span class="close-modal">&times;</span>
+            <div id="productDetail">
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 BaloShop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="scripts/auth.js"></script>
+</body>
+</html>
